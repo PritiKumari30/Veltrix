@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#10171c">
+<title>Veltrix — Assistant workspace</title>
+<link rel="icon" href="/static/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/static/style.css?v=2">
+<script src="/static/markdown.js?v=2" defer></script>
+<script src="/static/app.js?v=2" defer></script>
+</head>
+<body>
+<section id="auth" class="auth-view" hidden>
+  <div class="auth-intro">
+    <a class="brand" href="/"><span class="brand-mark">V</span> <span class="brand-name">Veltrix</span></a>
+    <div class="hero"><span class="eyebrow">YOUR CONNECTED ASSISTANT</span><h1>Ideas, answers,<br>and conversations.<br><em>Always in sync.</em></h1>
+      <p>Study, code, write and understand documents in one workspace. Continue the conversation from Telegram whenever you need.</p>
+      <div class="hero-pills"><span>Conversation memory</span><span>Document Q&A</span><span>Telegram sync</span></div>
+    </div>
+    <div class="auth-footer">Veltrix · Internship project</div>
+  </div>
+  <div class="auth-panel">
+    <div class="auth-card"><div class="eyebrow">WORKSPACE ACCESS</div><h2 id="auth-title">Welcome back.</h2><p id="auth-sub">Sign in to your conversations.</p>
+      <form id="auth-form">
+        <label for="username">Username</label><input id="username" minlength="3" maxlength="32" autocomplete="username" placeholder="your_username" required>
+        <label for="password">Password</label><input id="password" type="password" minlength="8" maxlength="128" autocomplete="current-password" placeholder="At least 8 characters" required>
+        <div id="invite-field" hidden><label for="invite">Access code</label><input id="invite" maxlength="256" type="password" placeholder="Invitation code"></div>
+        <p id="auth-error" class="error" role="alert"></p><button id="auth-submit" type="submit" class="primary full">Sign in</button>
+      </form>
+      <div class="auth-switch"><span id="auth-switch-text">New here?</span> <button id="auth-switch" class="text-button">Create account</button></div>
+      <p id="auth-demo" class="demo-note" hidden>Local demo mode is on. No AI API key is needed; replies are simulated.</p>
+    </div>
+  </div>
+</section>
+<section id="workspace" class="workspace" hidden>
+  <aside id="sidebar" class="sidebar">
+    <div class="sidebar-top"><a class="brand" href="/"><span class="brand-mark">V</span> <span class="brand-name">Veltrix</span></a><button id="close-menu" class="icon-button mobile-only" aria-label="Close menu">×</button></div>
+    <button id="new-chat" class="primary full new-chat"><span>＋</span> New conversation</button>
+    <div class="side-label"><span>CONVERSATIONS</span><button id="refresh" class="small-button" aria-label="Refresh conversation list">↻</button></div>
+    <div id="chat-list" class="chat-list"></div>
+    <div class="sidebar-bottom">
+      <button id="telegram" class="telegram-button"><span class="telegram-icon">↗</span><span><strong>Telegram</strong><small id="telegram-status">Not connected</small></span><span class="thin-arrow">›</span></button>
+      <div class="account"><div id="avatar" class="avatar">A</div><div><strong id="account-name"></strong><small>Personal workspace</small></div><button id="logout" class="icon-button" aria-label="Sign out" title="Sign out">↪</button></div>
+    </div>
+  </aside>
+  <main class="main">
+    <header class="header"><div class="header-title"><button id="open-menu" class="icon-button mobile-only" aria-label="Open menu">☰</button><div><div id="active-title">Assistant</div><small id="active-subtitle">Personal workspace</small></div></div>
+      <div class="header-actions"><span id="model-badge" class="status-badge"><i></i> Demo</span><button id="export" class="icon-button" title="Export conversation" aria-label="Export conversation" disabled>↓</button><button id="rename" class="icon-button" title="Rename conversation" aria-label="Rename conversation" disabled>✎</button><button id="delete" class="icon-button danger" title="Delete conversation" aria-label="Delete conversation" disabled>×</button></div>
+    </header>
+    <div id="messages" class="messages" aria-live="polite"></div>
+    <div class="composer-wrap">
+      <div id="notice" class="notice" hidden role="status"></div>
+      <form id="composer" class="composer">
+        <div id="attachment" class="attachment" hidden><span id="attachment-name"></span><button id="remove-file" type="button" class="icon-button" aria-label="Remove attachment">×</button></div>
+        <textarea id="question" rows="2" maxlength="6000" placeholder="Ask anything, or attach a document…" required></textarea>
+        <div class="composer-tools"><div class="composer-left"><button type="button" id="attach" class="tool-button" title="Upload PDF or text document">＋ <span>Attach</span></button><input id="file" type="file" accept=".pdf,.txt,.md,.csv" hidden><select id="mode" aria-label="Assistant mode"><option value="general">General AI</option><option value="study">Study tutor</option><option value="coding">Coding mentor</option><option value="writing">Writing partner</option></select></div><button id="send" type="submit" class="send-button" title="Send message" aria-label="Send message">↑</button></div>
+      </form>
+      <div class="composer-caption">AI can make mistakes. Check important answers. Messages are stored in your account.</div>
+    </div>
+  </main>
+</section>
+<dialog id="telegram-dialog">
+  <div class="dialog-top"><div class="telegram-icon large">↗</div><button id="close-dialog" class="icon-button" aria-label="Close">×</button></div>
+  <h2>Connect to Telegram</h2><p id="telegram-description">Link your account to continue conversations from the Telegram bot.</p>
+  <ol class="steps"><li>Open <a href="https://t.me/VeltrixConnect30Bot" target="_blank" rel="noopener noreferrer">Veltrix on Telegram</a>.</li><li>Generate a private linking code below.</li><li>Send the command to the bot within 10 minutes.</li></ol>
+  <div id="link-code" class="code-box" hidden><code id="code-text"></code><button id="copy-code" class="secondary" type="button">Copy</button></div>
+  <div id="telegram-error" class="error" role="status"></div>
+  <button id="generate-code" class="primary full">Generate link code</button>
+  <button id="unlink" class="secondary full" hidden>Disconnect Telegram</button>
+  <button id="check-link" class="text-button full">Refresh connection status</button>
+</dialog>
+</body>
+</html>
